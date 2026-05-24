@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>pet-friendly-map | 참여형 반려동물 동반 지도</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/maplibre-gl@^5.24.0/dist/maplibre-gl.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="장소 필터와 목록">
+        <header class="brand-area">
+          <p class="eyebrow">The Local Log MVP</p>
+          <h1>Pet Friendly Map</h1>
+          <p class="intro">
+            성북구 반려동물 동반 가능 장소를 함께 모으고, 검토 후 공개하는 로컬 데이터 지도입니다.
+          </p>
+          <button class="report-button" id="openReportModal" type="button">
+            제보하기
+          </button>
+        </header>
+
+        <section class="filter-panel" aria-labelledby="filterTitle">
+          <div class="section-heading">
+            <h2 id="filterTitle">필터</h2>
+            <button class="text-button" id="resetFilters" type="button">초기화</button>
+          </div>
+
+          <div class="filter-group">
+            <label for="categoryFilter">업종</label>
+            <select id="categoryFilter">
+              <option value="all">전체</option>
+            </select>
+          </div>
+
+          <fieldset class="filter-group" id="spaceFilters">
+            <legend>동반 가능 공간</legend>
+          </fieldset>
+
+          <fieldset class="filter-group" id="sizeFilters">
+            <legend>반려동물 크기</legend>
+          </fieldset>
+
+          <fieldset class="filter-group" id="statusFilters">
+            <legend>확인 상태</legend>
+          </fieldset>
+        </section>
+
+        <section class="place-list-panel" aria-labelledby="listTitle">
+          <div class="section-heading">
+            <h2 id="listTitle">장소 목록</h2>
+            <span class="result-count" id="resultCount">0곳</span>
+          </div>
+          <div class="place-list" id="placeList" aria-live="polite"></div>
+        </section>
+      </aside>
+
+      <main class="map-area">
+        <div id="map" aria-label="반려동물 동반 가능 장소 지도"></div>
+        <article class="place-detail-card" id="placeDetail" aria-live="polite">
+          <p class="empty-state">지도 마커나 목록에서 장소를 선택해 주세요.</p>
+        </article>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="reportModal" aria-hidden="true">
+      <div
+        class="modal-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="reportModalTitle"
+      >
+        <button class="icon-button" id="closeReportModal" type="button" aria-label="닫기">
+          ×
+        </button>
+        <p class="eyebrow">참여형 로컬 데이터</p>
+        <h2 id="reportModalTitle">제보 폼 준비 중입니다</h2>
+        <p>
+          제보된 정보는 검토 후 반영되며, 모든 정보가 지도에 공개되는 것은 아닙니다.
+        </p>
+        <p class="modal-note">
+          다음 버전에서는 Google Form, Notion DB, Google Sheets export 중 하나로 제보 흐름을
+          연결할 수 있게 구조를 열어두었습니다.
+        </p>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/maplibre-gl@^5.24.0/dist/maplibre-gl.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
